@@ -1,0 +1,82 @@
+/* Базові налаштування та змінні */
+:root {
+    --p-color: #ff0055;
+    --p-dark: #050505;
+    --p-glass: rgba(255, 255, 255, 0.03);
+    --transition: 0.8s cubic-bezier(0.85, 0, 0.15, 1);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; cursor: none; }
+
+body {
+    background: var(--p-dark);
+    color: white;
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    overflow: hidden;
+}
+
+/* КУРСОР - складний */
+#cursor-main {
+    width: 8px; height: 8px; background: #fff; border-radius: 50%;
+    position: fixed; z-index: 10000; pointer-events: none;
+}
+#cursor-aura {
+    width: 40px; height: 40px; border: 1px solid var(--p-color); border-radius: 50%;
+    position: fixed; z-index: 9999; pointer-events: none;
+    transition: width 0.3s, height 0.3s, background 0.3s;
+}
+
+/* ЛОУДЕР */
+#loader {
+    position: fixed; inset: 0; background: #000; z-index: 20000;
+    display: flex; justify-content: center; align-items: center;
+    transition: 1s ease-in-out;
+}
+.loader-text { font-size: 5vw; font-weight: 900; letter-spacing: 20px; color: var(--p-color); animation: pulse 2s infinite; }
+
+/* НАВІГАЦІЯ */
+.ultra-nav {
+    position: fixed; top: 0; width: 100%; z-index: 1000;
+    padding: 30px 60px; backdrop-filter: blur(10px);
+}
+.nav-wrapper { display: flex; justify-content: space-between; align-items: center; }
+.glitch-text { font-size: 24px; font-weight: 800; letter-spacing: 5px; position: relative; }
+
+.nav-item {
+    background: none; border: none; color: white; margin-left: 30px;
+    font-size: 11px; letter-spacing: 2px; opacity: 0.4; transition: 0.4s;
+}
+.nav-item.active { opacity: 1; color: var(--p-color); border-bottom: 1px solid var(--p-color); }
+
+/* ПЕРЕХОДИ МІЖ СЕКЦІЯМИ */
+.v-section {
+    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    opacity: 0; visibility: hidden; transform: translateY(100px) scale(0.9);
+    transition: var(--transition);
+}
+.v-section.active { opacity: 1; visibility: visible; transform: translateY(0) scale(1); }
+
+/* АНІМОВАНІ ФОНИ (Кожен свій) */
+.dynamic-bg { position: absolute; inset: 0; z-index: -1; }
+.reg-bg-animation { background: radial-gradient(circle at 50% 50%, #1a0033 0%, #000 100%); }
+.logo-bg-animation { background: conic-gradient(from 180deg at 50% 50%, #000, #111, #000); }
+.tee-bg-animation { background: linear-gradient(45deg, #000, #ff005511, #000); }
+.underwear-bg-animation { background: url('data:image/svg+xml;base64,...') repeat; opacity: 0.1; }
+.sneakers-bg-animation { background: radial-gradient(circle, #00ffcc0a 0%, #000 70%); }
+.bape-bg-animation { background: #0a0a0a; border: 50px solid #ff005503; }
+
+/* ГАРНИЙ ВИГЛЯД ТОВАРІВ */
+.product-view { display: flex; align-items: center; gap: 100px; padding: 0 10%; }
+.img-frame { width: 500px; height: 500px; display: flex; justify-content: center; align-items: center; }
+.img-frame img { max-width: 100%; filter: drop-shadow(0 0 50px rgba(255,0,85,0.4)); transition: 0.5s; }
+.img-frame:hover img { transform: scale(1.1) rotate(5deg); }
+
+.title-main { font-size: 80px; font-weight: 900; line-height: 0.9; margin-bottom: 20px; }
+.desc-main { font-size: 14px; letter-spacing: 1px; color: #888; max-width: 400px; }
+
+/* ФОРМА РЕЄСТРАЦІЇ */
+.auth-box { background: var(--p-glass); padding: 80px; border: 1px solid rgba(255,255,255,0.1); }
+.input-field { position: relative; margin-bottom: 40px; }
+.input-field input { width: 100%; background: none; border: none; border-bottom: 1px solid #333; color: white; padding: 10px 0; outline: none; }
+.input-field label { position: absolute; left: 0; top: 10px; transition: 0.3s; color: #555; pointer-events: none; }
+.input-field input:focus ~ label, .input-field input:valid ~ label { top: -20px; font-size: 10px; color: var(--p-color); }
